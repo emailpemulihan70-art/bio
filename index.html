@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<script>
+const eye = document.querySelector('.horror-eye img');
+
+document.addEventListener('mousemove', (e) => {
+  let x = (window.innerWidth / 2 - e.pageX) / 100;
+  let y = (window.innerHeight / 2 - e.pageY) / 100;
+  eye.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>
+</script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biodata Dark Horror</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    
+    .horror-eye {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px 0;
+}
+
+.horror-eye img {
+  width: 600px;
+  animation: blink 4s infinite;
+}
+
+/* animasi kedip */
+@keyframes blink {
+  0%, 90%, 100% {
+    transform: scaleY(1);
+  }
+  92%, 96% {
+    transform: scaleY(0.1);
+  }
+}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+    body{
+      background: radial-gradient(circle at center, #0a0a0a, #000000);
+      color:#e5e5e5;
+      overflow-x:hidden;
+    }
+
+
+    header{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+
+    header img{
+      width:150px;height:150px;border-radius:50%;
+      border:3px solid red;
+      box-shadow:0 0 20px red;
+      margin-bottom:15px;
+      animation:flicker 2s infinite alternate;
+    }
+
+    h1{font-size:2.8rem;color:#ff1a1a}
+    p{opacity:.7}
+
+    section{padding:80px 20px;text-align:center}
+
+    .card{
+      background:rgba(0,0,0,0.6);
+      margin:15px auto;
+      padding:25px;
+      border-radius:15px;
+      width:300px;
+      border:1px solid rgba(255,0,0,0.3);
+      box-shadow:0 0 15px rgba(255,0,0,0.2);
+      transform:translateY(50px);
+      opacity:0;
+      transition:.5s
+    }
+
+    .card.active{
+      transform:translateY(0);
+      opacity:1
+    }
+
+    .social{display:flex;justify-content:center;flex-wrap:wrap}
+    .social a{
+      margin:10px;
+      padding:10px 15px;
+      border-radius:20px;
+      background:red;
+      color:white;
+      text-decoration:none;
+      transition:.3s
+    }
+
+    .social a:hover{
+      transform:scale(1.1);
+      box-shadow:0 0 15px red;
+    }
+
+    .social a:hover{
+      transform:scale(1.1);
+      box-shadow:0 0 15px red;
+    }
+
+    footer{
+      padding:20px;
+      text-align:center;
+      background:#000;
+      opacity:.6
+    }
+
+    canvas{
+      position:fixed;top:0;left:0;z-index:-1
+    }
+
+    @keyframes flicker{
+      0%{opacity:1}
+      50%{opacity:0.6}
+      100%{opacity:1}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+  <img src="xx.jpg" alt="foto">
+  <h1>SURYA</h1>
+  <p>JIKA MULUT TIDAK SANGGUP LAGI UNTUK BERKATA MAKA JADIKAN TINJU SEBAGAI SENJATA</p>
+  
+</header>
+<div class="horror-eye">
+  <img src="32.png" alt="mata">
+</div>
+<section>
+  <div class="card">
+    <h2>PUCK FOR YOU</h2>
+    <p>kita bukan berada di jalan yang sama, maka jalani hidup anda sebagaimana yang anda pilih</p>
+  </div>
+
+  <div class="card social">
+    <h2>Sosial Media</h2>
+    <a href="https://instagram.com/Sayasuryaman" target="_blank">Instagram</a>
+<a href="https://wa.me/6282320852255" target="_blank">WhatsApp</a>
+<a href="https://facebook.com/surya090194" target="_blank">Facebook</a>
+<a href="https://tiktok.com/@xs.xc1" target="_blank">TikTok</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 - Dark Web</p>
+</footer>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  document.body.addEventListener('click',()=>{
+    document.getElementById('music').play();
+  },{once:true});
+
+  const cards=document.querySelectorAll('.card');
+  window.addEventListener('scroll',()=>{
+    cards.forEach(c=>{
+      if(c.getBoundingClientRect().top < window.innerHeight-100){
+        c.classList.add('active');
+      }
+    })
+  });
+
+  // DARK PARTICLE (like ash/fog)
+  const canvas=document.getElementById('bg');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+
+  let p=[];
+  for(let i=0;i<60;i++){
+    p.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2,d:Math.random()*0.5})
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='rgba(255,0,0,0.5)';
+    p.forEach(a=>{
+      ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fill();
+      a.y+=a.d;
+      if(a.y>canvas.height){a.y=0;a.x=Math.random()*canvas.width}
+    })
+  }
+
+  setInterval(draw,40);
+</script>
+
+</body>
+</html>
